@@ -40,9 +40,7 @@ There are no commands for Spaces and no Stage Manager option. macOS has no publi
 2. Move **Window Manager** to Applications and open it.
 3. Give it Accessibility access when it asks.
 
-Release builds are not notarized. If macOS blocks the first open, go to **System Settings → Privacy & Security** and select **Open Anyway**. macOS asks for Accessibility access again after each update.
-
-Requires macOS 26 or later, on Apple silicon or Intel.
+Releases are notarized by Apple. Requires macOS 26 or later, on Apple silicon or Intel.
 
 ## Shortcuts
 

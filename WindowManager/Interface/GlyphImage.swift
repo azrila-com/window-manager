@@ -1,3 +1,4 @@
+import AppBase
 import AppKit
 
 extension Glyph {
@@ -28,11 +29,7 @@ extension Glyph {
     }
 
     private var drawn: NSImage {
-        if case .symbol(let name) = self {
-            let weight = NSImage.SymbolConfiguration(pointSize: 13, weight: .medium)
-
-            return NSImage(systemSymbolName: name, accessibilityDescription: nil)?.withSymbolConfiguration(weight) ?? NSImage()
-        }
+        if case .symbol(let name) = self { return .symbol(name, size: 13, weight: .medium) ?? NSImage() }
 
         let tiles = tiles
         let spacing: CGFloat = tiles.count > 1 ? 0.5 : 0

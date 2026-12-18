@@ -1,3 +1,4 @@
+import AppBase
 import AppKit
 import UniformTypeIdentifiers
 
@@ -9,31 +10,31 @@ extension Manager {
         switch url.host() {
         case "run":
             guard let command = Catalog.builtins.first(where: { $0.id == url.lastPathComponent }) else {
-                return toast.show("No command “\(url.lastPathComponent)”")
+                return Toast.show("No command “\(url.lastPathComponent)”")
             }
 
             run(command)
 
         case "command":
             if let name = query["name"] {
-                guard let command = library.command(named: name)?.command else { return toast.show("No command named “\(name)”") }
+                guard let command = library.command(named: name)?.command else { return Toast.show("No command named “\(name)”") }
 
                 run(command)
             } else {
-                guard let rule = Rule(link: query) else { return toast.show("This link has values that cannot be used") }
+                guard let rule = Rule(link: query) else { return Toast.show("This link has values that cannot be used") }
 
                 run(Command(id: "link", "Link", .custom, .window(.move(.rule(rule))), .rule(rule)))
             }
 
         case "layout":
             guard let name = query["name"], let command = library.layout(named: name)?.command else {
-                return toast.show("No layout named “\(query["name"] ?? "")”")
+                return Toast.show("No layout named “\(query["name"] ?? "")”")
             }
 
             run(command)
 
         default:
-            toast.show("Window Manager cannot open this link")
+            Toast.show("Window Manager cannot open this link")
         }
     }
 
@@ -49,7 +50,7 @@ extension Manager {
         do {
             try LibraryFile.encoded(library.file).write(to: url, options: .atomic)
         } catch {
-            toast.show("The file could not be saved")
+            Toast.show("The file could not be saved")
         }
     }
 

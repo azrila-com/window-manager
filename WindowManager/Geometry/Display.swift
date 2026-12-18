@@ -72,4 +72,14 @@ extension NSScreen {
     static func showing(_ display: Display) -> NSScreen? {
         screens.first { $0.stableID == display.id }
     }
+
+    static func holding(_ frame: CGRect?) -> NSScreen? {
+        frame.flatMap { Display.all.holding($0) }.flatMap(showing) ?? main
+    }
+}
+
+extension CGRect {
+    var onScreen: CGRect {
+        flipped(top: NSScreen.screens.first?.frame.maxY ?? 0)
+    }
 }

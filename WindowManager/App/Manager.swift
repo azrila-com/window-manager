@@ -1,3 +1,4 @@
+import AppBase
 import AppKit
 import Carbon.HIToolbox
 
@@ -11,18 +12,17 @@ final class Manager {
 
     let engine = WindowEngine()
     let library = Library()
-    let shortcuts = Shortcuts()
+    let shortcuts = Shortcuts(defaults: [Shortcuts.palette: Hotkey(kVK_Space, [.control, .option])])
     let permission = Permission()
-    let toast = Toast()
     let preview = FramePreview()
 
-    private(set) lazy var recording = Recording(shortcuts)
+    private(set) lazy var recording = Recording(shortcuts) { [unowned self] id in command(id)?.name ?? "Open Window Manager" }
     private(set) lazy var palette = Palette(self)
     private(set) lazy var grid = GridOverlay(self)
     private(set) lazy var layouts = Layouts(self)
     private(set) lazy var settings = SettingsWindow(self)
     private(set) lazy var welcome = WelcomeWindow(self)
-    private(set) lazy var menu = StatusMenu(self)
+    private(set) lazy var statusItem = StatusItem.windowManager(self)
 
     private var lastApp: NSRunningApplication?
 
@@ -54,13 +54,10 @@ final class Manager {
         shortcuts.repeats = { [unowned self] id in self.command(id)?.repeats ?? false }
         permission.onChange = { [unowned self] in self.palette.refresh() }
 
-        _ = menu
+        _ = statusItem
         _ = palette
 
-        guard !UserDefaults.standard.bool(forKey: Preference.isOnboarded) else { return }
-
-        shortcuts.assign(Hotkey(kVK_Space, controlKey | optionKey), to: Shortcuts.palette)
-        welcome.show()
+        if !UserDefaults.standard.bool(forKey: Preference.isOnboarded) { welcome.show() }
     }
 
     func command(_ id: String) -> Command? {
@@ -124,10 +121,10 @@ final class Manager {
             guard isAllowed else { return }
 
             Task {
-                guard let layout = await layouts.capture(named: name) else { return toast.show("No windows to save") }
+                guard let layout = await layouts.capture(named: name) else { return Toast.show("No windows to save") }
 
                 library.save(layout)
-                toast.show("Saved layout “\(layout.name)”")
+                Toast.show("Saved layout “\(layout.name)”")
             }
 
         case .newCommand:
@@ -145,13 +142,13 @@ final class Manager {
     }
 
     func present(_ outcome: Outcome) {
-        outcome.message.map { toast.show($0) }
+        outcome.message.map { Toast.show($0) }
     }
 
     var isAllowed: Bool {
         if permission.check() { return true }
 
-        toast.show("Turn on Accessibility access to move windows")
+        Toast.show("Turn on Accessibility access to move windows")
 
         return false
     }

@@ -17,7 +17,7 @@
 
 - **Fast.** A command moves a window in about 2 ms. The palette opens in about 10 ms.
 - **Keyboard first.** One palette holds every command. Add a shortcut to the ones you use most.
-- **Native.** Swift, AppKit and SwiftUI. No dependencies.
+- **Native.** Swift, AppKit and SwiftUI. No third-party dependencies.
 
 ## What you get
 

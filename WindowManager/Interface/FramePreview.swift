@@ -1,3 +1,4 @@
+import AppBase
 import AppKit
 
 final class FramePreview {
@@ -13,19 +14,13 @@ final class FramePreview {
         }
     }
 
-    private let panel = NSPanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: true)
+    private let panel = NSPanel.overlay(level: .floating)
 
     init() {
-        panel.level = .floating
-        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .transient, .ignoresCycle]
-        panel.ignoresMouseEvents = true
-        panel.isOpaque = false
-        panel.backgroundColor = .clear
-        panel.hasShadow = false
-        panel.animationBehavior = .none
-
         let fill = Fill()
         fill.wantsLayer = true
+
+        panel.hasShadow = false
         panel.contentView = fill
     }
 

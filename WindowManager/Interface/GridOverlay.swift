@@ -1,9 +1,9 @@
+import AppBase
 import AppKit
-import Carbon.HIToolbox
 
 final class GridOverlay: NSObject, NSWindowDelegate {
     private unowned let manager: Manager
-    private let panel = KeyPanel(radius: 22)
+    private let panel = KeyPanel()
     private let board = GridBoard()
     private let icon = NSImageView()
     private let name = NSTextField.label(size: 13, weight: .semibold)
@@ -17,7 +17,7 @@ final class GridOverlay: NSObject, NSWindowDelegate {
 
         panel.delegate = self
         panel.title = "Grid"
-        panel.onKey = { [unowned self] event in self.handle(event) }
+        panel.onKey = { [unowned self] keys in self.handle(keys) }
 
         board.onChange = { [unowned self] region in self.show(region) }
         board.onCommit = { [unowned self] region in self.commit(region) }
@@ -33,7 +33,7 @@ final class GridOverlay: NSObject, NSWindowDelegate {
             let focus = if let given { given } else { await manager.focus() }
 
             guard let target = focus.target, let display = Display.all.holding(target.frame), let screen = NSScreen.showing(display) else {
-                return manager.toast.show("No window to move")
+                return Toast.show("No window to move")
             }
 
             open(focus, on: display, screen)
@@ -57,10 +57,7 @@ final class GridOverlay: NSObject, NSWindowDelegate {
         let title = NSStackView(views: [icon, name])
         title.spacing = 8
 
-        for view in [title, board] {
-            view.translatesAutoresizingMaskIntoConstraints = false
-            panel.content.addSubview(view)
-        }
+        panel.content.addSubviews(title, board)
 
         NSLayoutConstraint.activate([
             icon.widthAnchor.constraint(equalToConstant: 20),
@@ -104,16 +101,16 @@ final class GridOverlay: NSObject, NSWindowDelegate {
         manager.run(Command(id: "toggle-grid-overlay", "Grid", .arrange, .window(.move(.region(region))), .region(region)), in: focus)
     }
 
-    private func handle(_ event: NSEvent) -> Bool {
-        let extends = event.modifierFlags.contains(.shift)
+    private func handle(_ keys: Keys) -> Bool {
+        let extends = keys.flags.contains(.shift)
 
-        switch Int(event.keyCode) {
-        case kVK_Escape: cancel()
-        case kVK_Return, kVK_ANSI_KeypadEnter: board.commit()
-        case kVK_LeftArrow: board.step(-1, 0, extending: extends)
-        case kVK_RightArrow: board.step(1, 0, extending: extends)
-        case kVK_UpArrow: board.step(0, -1, extending: extends)
-        case kVK_DownArrow: board.step(0, 1, extending: extends)
+        switch keys.key {
+        case "⎋": cancel()
+        case "↩": board.commit()
+        case "←": board.step(-1, 0, extending: extends)
+        case "→": board.step(1, 0, extending: extends)
+        case "↑": board.step(0, -1, extending: extends)
+        case "↓": board.step(0, 1, extending: extends)
         default: return false
         }
 

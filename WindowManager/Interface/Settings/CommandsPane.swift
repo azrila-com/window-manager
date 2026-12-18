@@ -1,3 +1,4 @@
+import AppBase
 import SwiftUI
 
 struct CommandsPane: View {

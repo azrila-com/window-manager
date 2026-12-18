@@ -9,7 +9,6 @@ nonisolated enum Preference {
     static let almostMaximize = "almostMaximize"
     static let isOnboarded = "isOnboarded"
     static let recents = "recentCommands"
-    static let hotkeys = "hotkeys"
 
     static func registerDefaults() {
         UserDefaults.standard.register(defaults: [

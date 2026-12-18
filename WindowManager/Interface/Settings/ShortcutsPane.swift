@@ -1,3 +1,4 @@
+import AppBase
 import SwiftUI
 
 struct ShortcutsPane: View {
@@ -9,7 +10,7 @@ struct ShortcutsPane: View {
 
     private var sections: [(section: Command.Section, commands: [Command])] {
         let all = Catalog.all(library)
-        let shown = query.isEmpty ? all : all.matching(query)
+        let shown = query.isEmpty ? all : all.matching(query, by: \.terms)
 
         return [Command.Section.layouts, .custom, .arrange, .displays, .app].compactMap { section in
             let commands = shown.filter { $0.section == section }

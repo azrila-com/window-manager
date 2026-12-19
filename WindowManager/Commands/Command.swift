@@ -101,7 +101,6 @@ struct Command: Identifiable {
 
 extension [Command] {
     func matching(_ query: String) -> [Command] {
-        // Match Unicode names directly so AppBase doesn't transliterate the query.
         guard query.unicodeScalars.allSatisfy(\.isASCII) else {
             return filter { $0.name.localizedCaseInsensitiveContains(query) }
         }

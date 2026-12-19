@@ -40,7 +40,7 @@ There are no commands for Spaces and no Stage Manager option. macOS has no publi
 2. Move **Window Manager** to Applications and open it.
 3. Give it Accessibility access when it asks.
 
-Releases are notarized by Apple. Requires macOS 26 or later, on Apple silicon or Intel.
+Releases are notarized by Apple. Window Manager requires a Mac with Apple silicon and macOS 26 or later.
 
 ## Shortcuts
 
@@ -73,7 +73,7 @@ open -g "windowmanager://command?position=center&absoluteWidth=800&relativeHeigh
 ```sh
 git clone https://github.com/devalirzayev/window-manager.git
 cd window-manager
-xcodebuild -scheme WindowManager -configuration Release -derivedDataPath build build
+xcodebuild -scheme WindowManager -configuration Release -destination 'generic/platform=macOS' -derivedDataPath build ARCHS=arm64 build
 open "build/Build/Products/Release/Window Manager.app"
 ```
 

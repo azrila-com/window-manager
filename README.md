@@ -24,7 +24,7 @@
 | | |
 |---|---|
 | **67 commands** | Halves, thirds, fourths, quarters and sixths. Maximize, center, restore, next display. |
-| **Command palette** | Press `⌃⌥Space`. Search by name, by initials (`lh`), or in Azerbaijani (`sol yarı`). Press `Space` to see a preview. |
+| **Command palette** | Press `⌃⌥Space`. Search by name (`left half`), initials (`lh`), or keyword (`undo`). Press `Space` to see a preview. |
 | **Grid** | Select any area on a 6 × 6 grid with the mouse or the arrow keys. |
 | **Custom commands** | Set a size, an anchor and an offset, in points or percent. |
 | **Layouts** | Save the windows that are open now. Put them back with one command. |

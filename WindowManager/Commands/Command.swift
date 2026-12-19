@@ -44,7 +44,7 @@ struct Command: Identifiable {
     let section: Section
     let action: Action
     let glyph: Glyph
-    let terms: [String]
+    fileprivate let terms: [String]
 
     init(id: String? = nil, _ name: String, _ section: Section, _ action: Action, _ glyph: Glyph, keywords: [String] = []) {
         self.id = id ?? name.lowercased().replacing(" ", with: "-").replacing("&", with: "and")
@@ -52,7 +52,7 @@ struct Command: Identifiable {
         self.section = section
         self.action = action
         self.glyph = glyph
-        self.terms = ([name] + keywords).map(Search.fold)
+        self.terms = ([name] + keywords).map { $0.lowercased() }
     }
 
     var needsWindow: Bool {
@@ -99,6 +99,17 @@ struct Command: Identifiable {
     }
 }
 
+extension [Command] {
+    func matching(_ query: String) -> [Command] {
+        // Match Unicode names directly so AppBase doesn't transliterate the query.
+        guard query.unicodeScalars.allSatisfy(\.isASCII) else {
+            return filter { $0.name.localizedCaseInsensitiveContains(query) }
+        }
+
+        return matching(query, by: \.terms)
+    }
+}
+
 extension CustomCommand {
     var command: Command {
         Command(id: "command/\(id)", name, .custom, .window(.move(.rule(rule))), .rule(rule))
@@ -107,7 +118,7 @@ extension CustomCommand {
 
 extension Layout {
     var command: Command {
-        Command(id: "layout/\(id)", name, .layouts, .layout(self), .tiles(tiles), keywords: ["layout", "düzülüş"])
+        Command(id: "layout/\(id)", name, .layouts, .layout(self), .tiles(tiles), keywords: ["layout"])
     }
 
     var tiles: [CGRect] {

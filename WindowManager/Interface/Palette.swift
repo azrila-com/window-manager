@@ -168,7 +168,7 @@ final class Palette: NSObject, NSTextFieldDelegate, NSWindowDelegate {
         let commands = manager.commands
         let text = header.search.stringValue.trimmingCharacters(in: .whitespaces)
 
-        guard text.isEmpty else { return commands.matching(text, by: \.terms).map(ListRow.item) }
+        guard text.isEmpty else { return commands.matching(text).map(ListRow.item) }
 
         let recent = manager.recents.compactMap { id in commands.first { $0.id == id } }
         let shown = Set(recent.map(\.id))

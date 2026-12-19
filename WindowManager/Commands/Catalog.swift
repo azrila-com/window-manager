@@ -17,28 +17,26 @@ enum Catalog {
     }
 
     private static let halves: [Command] = Half.allCases.map { half in
-        let name = "\(half.rawValue.capitalized) Half"
-
-        return Command(name, .arrange, .window(.move(.half(half))), .region(half.region(stage: 0)), keywords: azeri(name))
+        Command("\(half.rawValue.capitalized) Half", .arrange, .window(.move(.half(half))), .region(half.region(stage: 0)))
     }
 
     private static let sizes: [Command] = [
-        Command("Maximize", .arrange, .window(.move(.region(.full))), .region(.full), keywords: ["full", "böyüt", "tam", "maksimum"]),
-        Command("Almost Maximize", .arrange, .window(.move(.almostMaximize)), .region(Region(x: .centered(9, of: 10), y: .centered(9, of: 10))), keywords: ["demək olar tam"]),
-        Command("Reasonable Size", .arrange, .window(.move(.reasonableSize)), .region(Region(x: .centered(3, of: 5), y: .centered(3, of: 5))), keywords: ["münasib ölçü"]),
-        Command("Maximize Width", .arrange, .window(.move(.maximizeWidth)), .symbol("arrow.left.and.right"), keywords: ["tam en", "eni böyüt"]),
-        Command("Maximize Height", .arrange, .window(.move(.maximizeHeight)), .symbol("arrow.up.and.down"), keywords: ["tam hündürlük", "hündürlüyü böyüt"]),
-        Command("Make Larger", .arrange, .window(.move(.grow(1))), .symbol("arrow.up.left.and.arrow.down.right"), keywords: ["grow", "bigger", "böyüt"]),
-        Command("Make Smaller", .arrange, .window(.move(.grow(-1))), .symbol("arrow.down.right.and.arrow.up.left"), keywords: ["shrink", "kiçilt"]),
+        Command("Maximize", .arrange, .window(.move(.region(.full))), .region(.full), keywords: ["full"]),
+        Command("Almost Maximize", .arrange, .window(.move(.almostMaximize)), .region(Region(x: .centered(9, of: 10), y: .centered(9, of: 10)))),
+        Command("Reasonable Size", .arrange, .window(.move(.reasonableSize)), .region(Region(x: .centered(3, of: 5), y: .centered(3, of: 5)))),
+        Command("Maximize Width", .arrange, .window(.move(.maximizeWidth)), .symbol("arrow.left.and.right")),
+        Command("Maximize Height", .arrange, .window(.move(.maximizeHeight)), .symbol("arrow.up.and.down")),
+        Command("Make Larger", .arrange, .window(.move(.grow(1))), .symbol("arrow.up.left.and.arrow.down.right"), keywords: ["grow", "bigger"]),
+        Command("Make Smaller", .arrange, .window(.move(.grow(-1))), .symbol("arrow.down.right.and.arrow.up.left"), keywords: ["shrink"]),
     ]
 
     private static let positions: [Command] = [
-        Command("Center", .arrange, .window(.move(.center)), .parked(CGPoint(x: 0.5, y: 0.5)), keywords: ["mərkəz", "ortala"]),
-        Command("Move Left", .arrange, .window(.move(.edge(.left))), .parked(CGPoint(x: 0, y: 0.5)), keywords: ["sola köçür"]),
-        Command("Move Right", .arrange, .window(.move(.edge(.right))), .parked(CGPoint(x: 1, y: 0.5)), keywords: ["sağa köçür"]),
-        Command("Move Top", .arrange, .window(.move(.edge(.top))), .parked(CGPoint(x: 0.5, y: 0)), keywords: ["yuxarı köçür", "üstə köçür"]),
-        Command("Move Bottom", .arrange, .window(.move(.edge(.bottom))), .parked(CGPoint(x: 0.5, y: 1)), keywords: ["aşağı köçür", "alta köçür"]),
-        Command("Restore", .arrange, .window(.move(.restore)), .symbol("arrow.uturn.backward"), keywords: ["undo", "previous", "bərpa", "geri qaytar"]),
+        Command("Center", .arrange, .window(.move(.center)), .parked(CGPoint(x: 0.5, y: 0.5))),
+        Command("Move Left", .arrange, .window(.move(.edge(.left))), .parked(CGPoint(x: 0, y: 0.5))),
+        Command("Move Right", .arrange, .window(.move(.edge(.right))), .parked(CGPoint(x: 1, y: 0.5))),
+        Command("Move Top", .arrange, .window(.move(.edge(.top))), .parked(CGPoint(x: 0.5, y: 0))),
+        Command("Move Bottom", .arrange, .window(.move(.edge(.bottom))), .parked(CGPoint(x: 0.5, y: 1))),
+        Command("Restore", .arrange, .window(.move(.restore)), .symbol("arrow.uturn.backward"), keywords: ["undo", "previous"]),
     ]
 
     private static let presets: [Command] = {
@@ -86,50 +84,29 @@ enum Catalog {
         }
 
         return list.map { name, region in
-            Command(name, .arrange, .window(.move(.region(region))), .region(region), keywords: azeri(name))
+            Command(name, .arrange, .window(.move(.region(region))), .region(region))
         }
     }()
 
     private static let states: [Command] = [
-        Command("Resize Window", .arrange, .ask(.resize), .symbol("arrow.up.backward.and.arrow.down.forward"), keywords: ["size", "width", "height", "ölçü", "ölçünü dəyiş"]),
-        Command("Move Window", .arrange, .ask(.move), .symbol("arrow.up.and.down.and.arrow.left.and.right"), keywords: ["position", "coordinates", "yerini dəyiş", "koordinat"]),
-        Command("Toggle Grid Overlay", .arrange, .grid, .symbol("square.grid.3x3"), keywords: ["grid", "tor", "şəbəkə"]),
-        Command("Toggle Fullscreen", .arrange, .window(.fullScreen), .symbol("arrow.up.left.and.down.right.and.arrow.up.right.and.down.left"), keywords: ["full screen", "tam ekran"]),
-        Command("Minimize", .arrange, .window(.minimize), .symbol("dock.arrow.down.rectangle"), keywords: ["dock", "yığ", "kiçilt"]),
-        Command("Minimize on This Display", .arrange, .minimizeDisplay, .symbol("rectangle.stack.badge.minus"), keywords: ["minimize all", "hamısını yığ", "ekrandakıları yığ"]),
+        Command("Resize Window", .arrange, .ask(.resize), .symbol("arrow.up.backward.and.arrow.down.forward"), keywords: ["size", "width", "height"]),
+        Command("Move Window", .arrange, .ask(.move), .symbol("arrow.up.and.down.and.arrow.left.and.right"), keywords: ["position", "coordinates"]),
+        Command("Toggle Grid Overlay", .arrange, .grid, .symbol("square.grid.3x3"), keywords: ["grid"]),
+        Command("Toggle Fullscreen", .arrange, .window(.fullScreen), .symbol("arrow.up.left.and.down.right.and.arrow.up.right.and.down.left"), keywords: ["full screen"]),
+        Command("Minimize", .arrange, .window(.minimize), .symbol("dock.arrow.down.rectangle"), keywords: ["dock"]),
+        Command("Minimize on This Display", .arrange, .minimizeDisplay, .symbol("rectangle.stack.badge.minus"), keywords: ["minimize all"]),
     ]
 
     private static let displays: [Command] = [
-        Command("Move to Next Display", .displays, .window(.move(.display(1))), .symbol("rectangle.righthalf.inset.filled.arrow.right"), keywords: ["monitor", "screen", "növbəti ekran"]),
-        Command("Move to Previous Display", .displays, .window(.move(.display(-1))), .symbol("rectangle.lefthalf.inset.filled.arrow.left"), keywords: ["monitor", "screen", "əvvəlki ekran"]),
+        Command("Move to Next Display", .displays, .window(.move(.display(1))), .symbol("rectangle.righthalf.inset.filled.arrow.right"), keywords: ["monitor", "screen"]),
+        Command("Move to Previous Display", .displays, .window(.move(.display(-1))), .symbol("rectangle.lefthalf.inset.filled.arrow.left"), keywords: ["monitor", "screen"]),
     ]
 
     private static let app: [Command] = [
-        Command("Create Command", .app, .newCommand, .symbol("plus"), keywords: ["new", "custom", "yeni əmr"]),
-        Command("Save Current Layout", .app, .ask(.layoutName), .symbol("rectangle.3.group"), keywords: ["create layout", "new layout", "düzülüşü saxla", "yeni düzülüş"]),
-        Command("Import Commands & Layouts", .app, .importLibrary, .symbol("square.and.arrow.down"), keywords: ["idxal"]),
-        Command("Export Commands & Layouts", .app, .exportLibrary, .symbol("square.and.arrow.up"), keywords: ["ixrac"]),
-        Command("Settings", .app, .settings, .symbol("gearshape"), keywords: ["preferences", "shortcuts", "ayarlar"]),
+        Command("Create Command", .app, .newCommand, .symbol("plus"), keywords: ["new", "custom"]),
+        Command("Save Current Layout", .app, .ask(.layoutName), .symbol("rectangle.3.group"), keywords: ["create layout", "new layout"]),
+        Command("Import Commands & Layouts", .app, .importLibrary, .symbol("square.and.arrow.down")),
+        Command("Export Commands & Layouts", .app, .exportLibrary, .symbol("square.and.arrow.up")),
+        Command("Settings", .app, .settings, .symbol("gearshape"), keywords: ["preferences", "shortcuts"]),
     ]
-
-    private static func azeri(_ name: String) -> [String] {
-        let shares = [
-            ("Two Thirds", "üçdə iki"), ("Three Fourths", "dörddə üç"), ("Third", "üçdə bir"), ("Fourth", "dörddə bir"),
-            ("Quarter", "rüb"), ("Sixth", "altıda bir"), ("Half", "yarı"),
-        ]
-        let places = [
-            "Left": "sol", "Right": "sağ", "Center": "mərkəz", "Middle": "orta",
-            "First": "birinci", "Second": "ikinci", "Third": "üçüncü", "Last": "son",
-        ]
-
-        guard let share = shares.first(where: { name.hasSuffix($0.0) }) else { return [] }
-
-        let lead = name.dropLast(share.0.count).split(separator: " ").map { places[String($0)] ?? String($0) }
-        let base = (lead + [share.1]).joined(separator: " ")
-
-        return [
-            base.replacing("Top", with: "üst").replacing("Bottom", with: "alt"),
-            base.replacing("Top", with: "yuxarı").replacing("Bottom", with: "aşağı"),
-        ]
-    }
 }

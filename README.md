@@ -36,7 +36,7 @@ There are no commands for Spaces and no Stage Manager option. macOS has no publi
 
 ## Install
 
-1. Download the latest build from [Releases](https://github.com/devalirzayev/window-manager/releases/latest).
+1. Download the latest build from [Releases](https://github.com/azrila-com/window-manager/releases/latest).
 2. Move **Window Manager** to Applications and open it.
 3. Give it Accessibility access when it asks.
 
@@ -71,7 +71,7 @@ open -g "windowmanager://command?position=center&absoluteWidth=800&relativeHeigh
 ## Build
 
 ```sh
-git clone https://github.com/devalirzayev/window-manager.git
+git clone https://github.com/azrila-com/window-manager.git
 cd window-manager
 xcodebuild -scheme WindowManager -configuration Release -destination 'generic/platform=macOS' -derivedDataPath build ARCHS=arm64 build
 open "build/Build/Products/Release/Window Manager.app"

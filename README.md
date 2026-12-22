@@ -36,11 +36,16 @@ There are no commands for Spaces and no Stage Manager option. macOS has no publi
 
 ## Install
 
-1. Download the latest build from [Releases](https://github.com/azrila-com/window-manager/releases/latest).
-2. Move **Window Manager** to Applications and open it.
-3. Give it Accessibility access when it asks.
+```sh
+curl -fsSL https://raw.githubusercontent.com/azrila-com/app-base/master/install.sh | bash -s "Window Manager"
+```
 
-Releases are notarized by Apple. Window Manager requires a Mac with Apple silicon and macOS 26 or later.
+1. Paste the command into Terminal. It puts the latest release in Applications and opens Window Manager.
+2. Give it Accessibility access when it asks.
+
+Run the command again to update. Window Manager requires a Mac with Apple silicon and macOS 26 or later.
+
+Releases are not notarized by Apple. If you download the zip from [Releases](https://github.com/azrila-com/window-manager/releases/latest) yourself, macOS blocks the first open. Go to **System Settings → Privacy & Security** and select **Open Anyway**.
 
 ## Shortcuts
 
